@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NovaSeek</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Roboto&display=swap" rel="stylesheet" />
+  <style>
+    /* 基本樣式 */
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0; padding: 24px 16px;
+      font-family: 'Roboto', sans-serif;
+      background: #0a0a1a;
+      color: #eee;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background-size: cover;
+      background-position: center;
+      transition: background 0.6s ease;
+    }
+    header {
+      width: 100%; max-width: 960px;
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 24px;
+      position: relative;
+    }
+    .logo {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      font-size: 2.8rem;
+      background: linear-gradient(90deg, #a178ff, #70c3ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      user-select: none;
+      letter-spacing: 0.08em;
+    }
+    /* 搜尋欄 */
+    .search-box {
+      width: 100%;
+      max-width: 960px;
+      display: flex;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+    .search-box input[type="text"] {
+      flex: 1;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: none;
+      font-size: 1.15rem;
+      outline: none;
+      background: #1c1c40;
+      color: #eee;
+      box-shadow: inset 0 0 8px #7050ff99;
+      transition: box-shadow 0.3s;
+    }
+    .search-box input[type="text"]:focus {
+      box-shadow: inset 0 0 12px #a178ffcc;
+    }
+    .search-box button {
+      background: linear-gradient(135deg, #7050ff, #512ecc);
+      border: none;
+      padding: 0 22px;
+      border-radius: 14px;
+      color: white;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 1.15rem;
+      box-shadow: 0 0 12px #7050ffcc;
+      transition: background 0.3s, box-shadow 0.3s;
+      display: flex; align-items: center; justify-content: center;
+      user-select: none;
+    }
+    .search-box button:hover {
+      background: linear-gradient(135deg, #512ecc, #7050ff);
+      box-shadow: 0 0 16px #7050ffee;
+    }
+    .search-box button:active {
+      transform: scale(0.95);
+      transition: transform 0.1s;
+    }
+    /* 搜尋結果 */
+    #searchresults {
+      width: 100%;
+      max-width: 960px;
+      background: rgba(18, 18, 38, 0.9);
+      border-radius: 14px;
+      padding: 12px;
+      box-shadow: 0 0 20px #7050ffbb;
+      color: #eee;
+      min-height: 300px;
+    }
+    /* 背景切換按鈕 */
+    .background-toggle {
+      margin-top: 20px;
+      background: linear-gradient(135deg, #7050ff, #512ecc);
+      border: none;
+      padding: 14px 26px;
+      border-radius: 24px;
+      color: white;
+      font-weight: 700;
+      font-size: 1.1rem;
+      cursor: pointer;
+      box-shadow: 0 0 14px #7050ffcc;
+      transition: background 0.3s, box-shadow 0.3s;
+      user-select: none;
+      max-width: 240px;
+      width: 100%;
+    }
+    .background-toggle:hover {
+      background: linear-gradient(135deg, #512ecc, #7050ff);
+      box-shadow: 0 0 20px #7050ffee;
+    }
+    .background-toggle:active {
+      transform: scale(0.95);
+      transition: transform 0.1s;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">NovaSeek</div>
+  </header>
+
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="輸入關鍵字..." autocomplete="off" />
+    <button id="searchBtn" title="搜尋">🔍</button>
+  </div>
+
+  <div id="searchresults"></div>
+
+  <button class="background-toggle" title="切換背景">切換背景</button>
+
+  <!-- Google 自訂搜尋 -->
+  <script async src="https://cse.google.com/cse.js?cx=76e60e0b344e64b97"></script>
+
+  <script>
+    window.onload = () => {
+      // Render Google 自訂搜尋元件
+      google.search.cse.element.render({
+        div: "searchresults",
+        tag: 'searchresults-only',
+      });
+
+      const searchInput = document.getElementById('searchInput');
+      const searchBtn = document.getElementById('searchBtn');
+
+      function doSearch() {
+        const query = searchInput.value.trim();
+        if (!query) return;
+        google.search.cse.element.getElement('searchresults-only0').execute(query);
+      }
+
+      searchBtn.addEventListener('click', doSearch);
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          doSearch();
+        }
+      });
+
+      // 背景圖片清單
+      const backgrounds = [
+        "url('https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1920&q=80')", // 太空
+        "url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1920&q=80')", // 賽博龐克
+        "url('https://images.unsplash.com/photo-1535223289827-42f1e9919769?auto=format&fit=crop&w=1920&q=80')", // AI 科技
+        "linear-gradient(135deg, #1a1a2e, #16213e)", // 夜間黑
+        "url('https://images.unsplash.com/photo-1503023345310-bd7c1de61c7d?auto=format&fit=crop&w=1920&q=80')" // 自訂示範
+      ];
+      let bgIndex = 0;
+
+      // 設定背景函式
+      function setBackground(index) {
+        document.body.style.backgroundImage = backgrounds[index];
+      }
+      setBackground(bgIndex);
+
+      const bgToggleBtn = document.querySelector('.background-toggle');
+      bgToggleBtn.addEventListener('click', () => {
+        bgIndex = (bgIndex + 1) % backgrounds.length;
+        setBackground(bgIndex);
+      });
+    };
+  </script>
+
+</body>
+</html>
+
